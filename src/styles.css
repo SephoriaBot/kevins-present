@@ -1,0 +1,275 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* =========================
+   GLOBAL THEME
+========================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #493c27;
+  background: #f8f2df;
+
+  --bg: #f8f2df;
+  --surface: #fffdf6;
+  --surface-yellow: #f5edce;
+  --yellow: #e9d58b;
+  --yellow-light: #f7edc5;
+  --gold: #b89a50;
+  --ink: #493c27;
+  --muted: #94866b;
+  --line: #e8dfc7;
+
+  --serif: 'Playfair Display', serif;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(75, 59, 32, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1, h2, h3, .deck-title {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 40px);
+}
+
+h2 {
+  font-size: 25px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+small, .muted {
+  color: var(--muted);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+#root {
+  min-height: 100vh;
+}
+
+.shell {
+  width: 100%;
+  max-width: 680px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 22px 40px;
+}
+
+.home-tab {
+  width: 100%;
+}
+
+.home-header {
+  text-align: center;
+  padding: 28px 0;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card-surface,
+.home-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.home-card {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.2s ease;
+}
+
+.home-card:nth-child(4n + 1) {
+  background: #fffdf6;
+}
+
+.home-card:nth-child(4n + 2) {
+  background: #f5edce;
+}
+
+.home-card:nth-child(4n + 3) {
+  background: #f9f4e4;
+}
+
+.home-card:nth-child(4n) {
+  background: #eee4c5;
+}
+
+.home-card:active {
+  transform: scale(0.99);
+}
+
+.card-art {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  display: block;
+  margin: 10px auto;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-primary,
+.btn-secondary {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.btn-primary {
+  background: #c5a957;
+  color: #fffdf6;
+}
+
+.btn-primary:hover {
+  background: #ad9147;
+}
+
+.btn-secondary {
+  background: #f1e7c8;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--gold);
+}
+
+/* =========================
+   DAILY DRAW
+========================= */
+
+.home-card-daily-draw {
+  grid-column: 1 / -1;
+  text-align: center;
+  align-items: center;
+}
+
+.home-tarot-card {
+  width: min(210px, 62vw);
+  margin: 16px auto;
+  overflow: hidden;
+}
+
+.home-tarot-card img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+[data-theme="dark"] {
+  --bg: #29251c;
+  --surface: #393326;
+  --surface-yellow: #49402b;
+  --yellow: #76643b;
+  --yellow-light: #54472d;
+  --gold: #d2b76c;
+  --ink: #f5edda;
+  --muted: #b9aa8a;
+  --line: #514833;
+}
+
+[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .home-card,
+[data-theme="dark"] .card-surface {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 560px) {
+  .shell {
+    padding: 20px 15px 32px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-card {
+    min-height: 125px;
+  }
+}
