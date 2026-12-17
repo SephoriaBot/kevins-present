@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { CONFIG } from "./config";
-import Sprig from "./Sprig";
-import SpotifyPlayer from "./SpotifyPlayer";
+import { CONFIG } from "./lib/config";
+import Sprig from "./components/Sprig";
+import SpotifyPlayer from "./components/SpotifyPlayer";
 import type { DayInfo, DaysResponse, OpenDay } from "./types";
 
 function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
