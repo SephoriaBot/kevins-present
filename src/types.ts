@@ -11,7 +11,6 @@ export type OpenDay = {
   prompt: string;
   answer: string;
   spotifyUrl: string;
-  reply: string;
 };
 
 export type DayInfo = LockedDay | OpenDay;
