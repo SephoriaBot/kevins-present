@@ -11,6 +11,10 @@ export type OpenDay = {
   prompt: string;
   answer: string;
   spotifyUrl: string;
+  photo?: string; // URL path, e.g. /media/d3-k8x2.jpg
+  photoCaption?: string;
+  voice?: string; // URL path, e.g. /media/d5-q7m1.m4a
+  playlist?: string; // Spotify playlist link (last day)
 };
 
 export type DayInfo = LockedDay | OpenDay;
