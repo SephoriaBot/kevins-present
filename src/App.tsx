@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { CONFIG } from "./lib/config";
-import Sprig from "./components/Sprig";
-import SpotifyPlayer from "./components/SpotifyPlayer";
+import { CONFIG } from "./config";
+import Sprig from "./Sprig";
+import SpotifyPlayer from "./SpotifyPlayer";
 import type { DayInfo, DaysResponse, OpenDay } from "./types";
 
 function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
@@ -11,43 +11,20 @@ function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
 
 const isOpen = (d: DayInfo): d is OpenDay => d.unlocked;
 
-type SaveStatus = "idle" | "saving" | "saved" | "error";
-
 function DayPage({
   day,
   prev,
   next,
   onBack,
   onGo,
-  onSaved,
 }: {
   day: OpenDay;
   prev?: OpenDay;
   next?: OpenDay;
   onBack: () => void;
   onGo: (n: number) => void;
-  onSaved: (n: number, reply: string) => void;
 }) {
-  const [text, setText] = useState(day.reply);
-  const [status, setStatus] = useState<SaveStatus>("idle");
-
   const parts = day.prompt.split(/(_{2,})/);
-
-  async function save() {
-    setStatus("saving");
-    try {
-      const res = await fetch("/api/reply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ day: day.day, body: text }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      onSaved(day.day, text.trim());
-      setStatus("saved");
-    } catch {
-      setStatus("error");
-    }
-  }
 
   return (
     <main className="page">
@@ -80,32 +57,6 @@ function DayPage({
         )}
 
         <SpotifyPlayer url={day.spotifyUrl} />
-
-        <section className="reply" aria-labelledby="reply-label">
-          <label id="reply-label" htmlFor="reply-box">
-            Write back
-          </label>
-          <textarea
-            id="reply-box"
-            value={text}
-            maxLength={1500}
-            rows={5}
-            onChange={(e) => {
-              setText(e.target.value);
-              setStatus("idle");
-            }}
-            placeholder="Anything you want to say back…"
-          />
-          <div className="reply-actions">
-            <button className="btn" onClick={save} disabled={status === "saving"}>
-              {status === "saving" ? "Saving…" : "Save reply"}
-            </button>
-            <span className="status" role="status">
-              {status === "saved" && "Saved."}
-              {status === "error" && "Could not save. Try again."}
-            </span>
-          </div>
-        </section>
       </article>
 
       <nav className="pager" aria-label="Other days">
@@ -159,17 +110,6 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [selected]);
 
-  const saveReply = useCallback((n: number, reply: string) => {
-    setData((current) =>
-      current
-        ? {
-            ...current,
-            days: current.days.map((d) => (d.day === n && isOpen(d) ? { ...d, reply } : d)),
-          }
-        : current
-    );
-  }, []);
-
   if (failed && !data) {
     return (
       <main className="page">
@@ -200,7 +140,6 @@ export default function App() {
         next={openDays[selectedIndex + 1]}
         onBack={() => setSelected(null)}
         onGo={setSelected}
-        onSaved={saveReply}
       />
     );
   }
