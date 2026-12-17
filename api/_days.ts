@@ -8,7 +8,7 @@
 // and it only runs on the server, so unreleased days are never sent to the browser.
 
 export type Day = {
-  day: number;        // 1 to 32
+  day: number;        // 1 to 32 (0 is the test day)
   date: string;       // YYYY-MM-DD (unlocks at midnight on this date)
   prompt: string;     // the fill-in-the-blank line
   answer: string;     // YOUR answer goes here
@@ -16,6 +16,8 @@ export type Day = {
 };
 
 export const DAYS: Day[] = [
+  // TEST DAY: delete this whole line before December 25.
+  { day: 0,  date: "2026-12-17", prompt: "This is a test page. The thing I love most about testing is ____.", answer: "If you can read this, the unlock works and this is how my handwriting will look.", spotifyUrl: "" },
   { day: 1,  date: "2026-12-25", prompt: "Merry Christmas. The first thing I ever noticed about you was ____.", answer: "", spotifyUrl: "" },
   { day: 2,  date: "2026-12-26", prompt: "My favorite memory of us so far is ____.", answer: "", spotifyUrl: "" },
   { day: 3,  date: "2026-12-27", prompt: "You make me laugh the hardest when ____.", answer: "", spotifyUrl: "" },
