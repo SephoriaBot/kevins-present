@@ -17,7 +17,7 @@ export type Day = {
 
 export const DAYS: Day[] = [
   // TEST DAY: delete this whole line before December 25.
-  { day: 0,  date: "2026-12-17", prompt: "This is a test page. The thing I love most about testing is ____.", answer: "If you can read this, the unlock works and this is how my handwriting will look.", spotifyUrl: "" },
+  { day: 0,  date: "2026-12-17", prompt: "This is a test page. The thing I love most about testing is ____.", answer: "If you can read this, the unlock works and this is how my handwriting will look.", spotifyUrl: "https://open.spotify.com/track/13RtnlcO9A13AX6oaoRZLk?si=z8uONTFFQoSy2nUQlB-4tw&utm_source=copy-link" },
   { day: 1,  date: "2026-12-25", prompt: "Merry Christmas. The first thing I ever noticed about you was ____.", answer: "", spotifyUrl: "" },
   { day: 2,  date: "2026-12-26", prompt: "My favorite memory of us so far is ____.", answer: "", spotifyUrl: "" },
   { day: 3,  date: "2026-12-27", prompt: "You make me laugh the hardest when ____.", answer: "", spotifyUrl: "" },
