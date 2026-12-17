@@ -56,7 +56,28 @@ function DayPage({
           </p>
         )}
 
+        {day.photo && (
+          <figure className="polaroid">
+            <img src={day.photo} alt={day.photoCaption || "A photo of us"} loading="lazy" />
+            {day.photoCaption && <figcaption>{day.photoCaption}</figcaption>}
+          </figure>
+        )}
+
+        {day.voice && (
+          <div className="voice">
+            <p>Press play to hear me</p>
+            <audio controls preload="none" src={day.voice} />
+          </div>
+        )}
+
         <SpotifyPlayer url={day.spotifyUrl} />
+
+        {day.playlist && (
+          <section className="playlist-block">
+            <h3>Every song, together</h3>
+            <SpotifyPlayer url={day.playlist} title="All the songs in one playlist" />
+          </section>
+        )}
       </article>
 
       <nav className="pager" aria-label="Other days">
