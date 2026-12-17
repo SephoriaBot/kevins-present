@@ -2,8 +2,8 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { DAYS } from "./_days.js";
 import { todayString } from "./_today.js";
 
-// Returns every day, but only includes the prompt, answer and song for days
-// that have already unlocked. Future days are never sent to the browser.
+// Returns every day, but only includes the prompt, answer, song and media for
+// days that have already unlocked. Future days are never sent to the browser.
 export default function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
@@ -23,6 +23,10 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
       prompt: d.prompt,
       answer: d.answer,
       spotifyUrl: d.spotifyUrl,
+      photo: d.photo ? `/media/${d.photo}` : undefined,
+      photoCaption: d.photoCaption || undefined,
+      voice: d.voice ? `/media/${d.voice}` : undefined,
+      playlist: d.playlist || undefined,
     };
   });
 
