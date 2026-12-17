@@ -443,3 +443,62 @@ textarea {
   font-style: italic;
   color: var(--wine);
 }
+
+/* ---------- read / unread markers ---------- */
+
+.cell {
+  position: relative;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--rose-deep);
+}
+
+.cell .dot {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  box-shadow: 0 0 0 2px var(--sheet);
+}
+
+.cell.today .dot {
+  background: var(--wine);
+  box-shadow: 0 0 0 2px var(--sun);
+}
+
+.check {
+  width: 1rem;
+  height: 1rem;
+  color: var(--sage-deep);
+}
+
+.cell .check {
+  position: absolute;
+  top: 7%;
+  right: 7%;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.cell.today .check {
+  color: var(--wine);
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  margin: 1.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
