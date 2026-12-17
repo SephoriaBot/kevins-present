@@ -1,7 +1,13 @@
 const SPOTIFY_PATTERN =
   /open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/;
 
-export default function SpotifyPlayer({ url }: { url: string }) {
+export default function SpotifyPlayer({
+  url,
+  title = "Song for today",
+}: {
+  url: string;
+  title?: string;
+}) {
   const match = url.match(SPOTIFY_PATTERN);
 
   if (!match) {
@@ -16,7 +22,7 @@ export default function SpotifyPlayer({ url }: { url: string }) {
   return (
     <div className="song">
       <iframe
-        title="Song for today"
+        title={title}
         src={embedSrc}
         width="100%"
         height={height}
