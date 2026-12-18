@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { CONFIG } from "./lib/config";
-import Sprig from "./components/Sprig";
+import Lights from "./components/Lights";
 import SpotifyPlayer from "./components/SpotifyPlayer";
 import type { DayInfo, DaysResponse, OpenDay } from "./types";
 
@@ -31,11 +31,36 @@ function saveRead(days: Set<number>) {
   }
 }
 
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Lights />
+      <main className="page">{children}</main>
+    </>
+  );
+}
+
 function CheckBadge() {
   return (
     <svg className="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <circle cx="8" cy="8" r="8" fill="currentColor" />
-      <path d="M4.5 8.3l2.3 2.3 4.7-4.9" fill="none" stroke="#fffef9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M4.5 8.3l2.3 2.3 4.7-4.9"
+        fill="none"
+        stroke="var(--check-mark, #fffef9)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg className="lock" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
+      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -56,13 +81,12 @@ function DayPage({
   const parts = day.prompt.split(/(_{2,})/);
 
   return (
-    <main className="page">
+    <Shell>
       <button className="btn btn-quiet back" onClick={onBack}>
         Back to all days
       </button>
 
       <article className="sheet">
-        <Sprig className="sprig sprig-corner" />
         <p className="sheet-date">{formatDate(day.date, { weekday: "long", month: "long", day: "numeric" })}</p>
 
         <h2 className="prompt">
@@ -117,16 +141,7 @@ function DayPage({
           Next day
         </button>
       </nav>
-    </main>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg className="lock" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
-      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
+    </Shell>
   );
 }
 
@@ -175,19 +190,17 @@ export default function App() {
 
   if (failed && !data) {
     return (
-      <main className="page">
-        <p className="message">
-          The notes could not load. Check your connection and refresh the page.
-        </p>
-      </main>
+      <Shell>
+        <p className="message">The notes could not load. Check your connection and refresh the page.</p>
+      </Shell>
     );
   }
 
   if (!data) {
     return (
-      <main className="page">
+      <Shell>
         <p className="message">Opening…</p>
-      </main>
+      </Shell>
     );
   }
 
@@ -211,15 +224,11 @@ export default function App() {
   const notStarted = openDays.length === 0 && firstDate;
 
   return (
-    <main className="page">
+    <Shell>
       <header className="masthead">
-        <Sprig className="sprig sprig-left" />
-        <div className="masthead-text">
-          <h1>{CONFIG.title}</h1>
-          <p className="subtitle">{CONFIG.subtitle}</p>
-          <p className="intro">{CONFIG.intro}</p>
-        </div>
-        <Sprig className="sprig sprig-right" flip />
+        <h1>{CONFIG.title}</h1>
+        <p className="subtitle">{CONFIG.subtitle}</p>
+        <p className="intro">{CONFIG.intro}</p>
       </header>
 
       {notStarted && (
@@ -269,6 +278,6 @@ export default function App() {
           </span>
         </p>
       )}
-    </main>
+    </Shell>
   );
 }
