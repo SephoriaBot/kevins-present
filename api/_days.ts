@@ -30,20 +30,35 @@ export type Day = {
 
 export const DAYS: Day[] = [
   // TEST DAY: delete this whole line before December 25.
-  { day: 0,  date: "2026-12-17", prompt: "This is a test page. The thing I love most about testing is ____.", answer: "If you can read this, the unlock works and this is how my handwriting will look.", spotifyUrl: "", photo: "sample.svg", photoCaption: "A caption goes here", voice: "sample.wav" },
-  { day: 1,  date: "2026-12-25", prompt: "Merry Christmas. The first thing I ever noticed about you was ____.", answer: "", spotifyUrl: "" },
-  { day: 2,  date: "2026-12-26", prompt: "My favorite memory of us so far is ____.", answer: "", spotifyUrl: "" },
-  { day: 3,  date: "2026-12-27", prompt: "You make me laugh the hardest when ____.", answer: "", spotifyUrl: "" },
-  { day: 4,  date: "2026-12-28", prompt: "A tiny thing you do that I secretly adore: ____.", answer: "", spotifyUrl: "" },
-  { day: 5,  date: "2026-12-29", prompt: "The moment I knew I was falling for you was ____.", answer: "", spotifyUrl: "" },
-  { day: 6,  date: "2026-12-30", prompt: "The song that always reminds me of you is ____ because ____.", answer: "", spotifyUrl: "" },
-  { day: 7,  date: "2026-12-31", prompt: "This year, I'm most grateful that ____.", answer: "", spotifyUrl: "" },
-  { day: 8,  date: "2027-01-01", prompt: "My wish for us in the new year is ____.", answer: "", spotifyUrl: "" },
-  { day: 9,  date: "2027-01-02", prompt: "Something you taught me without even trying: ____.", answer: "", spotifyUrl: "" },
-  { day: 10, date: "2027-01-03", prompt: "A silly inside joke of ours I'll never forget: ____.", answer: "", spotifyUrl: "" },
-  { day: 11, date: "2027-01-04", prompt: "A place I'd love to take you someday: ____.", answer: "", spotifyUrl: "" },
-  { day: 12, date: "2027-01-05", prompt: "The way you make ordinary days feel special: ____.", answer: "", spotifyUrl: "" },
-  { day: 13, date: "2027-01-06", prompt: "The thing I'm proudest of you for: ____.", answer: "", spotifyUrl: "" },
-  { day: 14, date: "2027-01-07", prompt: "A dream I hope we chase together: ____.", answer: "", spotifyUrl: "" },
-  { day: 15, date: "2027-01-08", prompt: "The last note, and the truest one: I love you because ____.", answer: "", spotifyUrl: "", playlist: "" },
+  { day: 0, date: "2026-12-17", prompt: "This is a test page. The thing I love most about testing is ____.", answer: "If you can read this, the unlock works and this is how my handwriting will look.", spotifyUrl: "", photo: "sample.svg", photoCaption: "A caption goes here", voice: "sample.wav" },
+
+  { day: 1, date: "2026-12-25", prompt: "Merry xmas!! This is your first note. The first thing I ever noticed about you was...", answer: "Your confidence and intelligence", spotifyUrl: "" },
+
+  { day: 2, date: "2026-12-26", prompt: "Two things that make us a pretty good team are ____ and ____.", answer: "Your bravery and my caution", spotifyUrl: "" },
+
+  { day: 3, date: "2026-12-27", prompt: "Three words I'd use to describe the way you make me feel: ____.", answer: "", spotifyUrl: "" },
+
+  { day: 4, date: "2026-12-28", prompt: "Four little things about you that I hope you never change are ____.", answer: "", spotifyUrl: "" },
+
+  { day: 5, date: "2026-12-29", prompt: "Five-star review: My favorite thing about dating you is ____.", answer: "", spotifyUrl: "" },
+
+  { day: 6, date: "2026-12-30", prompt: "If we had six hours, no responsibilities, and nowhere to be, we'd ____.", answer: "", spotifyUrl: "" },
+
+  { day: 7, date: "2026-12-31", prompt: "Seven days in a week, and my favorite kind of day is one where ____.", answer: "", spotifyUrl: "" },
+
+  { day: 8, date: "2027-01-01", prompt: "Infinity looks like an eight lying down. One thing I hope we get to do together endlessly is ____.", answer: "", spotifyUrl: "" },
+
+  { day: 9, date: "2027-01-02", prompt: "Cloud nine is supposed to be the happiest place. For me, it's ____.", answer: "", spotifyUrl: "" },
+
+  { day: 10, date: "2027-01-03", prompt: "A perfect ten! One thing about you that gets a 10/10 from me is ____.", answer: "", spotifyUrl: "" },
+
+  { day: 11, date: "2027-01-04", prompt: "11:11, make a wish. If I could wish one thing for you, it would be ____.", answer: "", spotifyUrl: "" },
+
+  { day: 12, date: "2027-01-05", prompt: "Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "", spotifyUrl: "" },
+
+  { day: 13, date: "2027-01-06", prompt: "Lucky number thirteen! One completely random reason I feel lucky to have you is ____.", answer: "", spotifyUrl: "" },
+
+  { day: 14, date: "2027-01-07", prompt: "Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go ____.", answer: "", spotifyUrl: "" },
+
+  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons, but if I had to put my love for you into one sentence: ____.", answer: "", spotifyUrl: "", playlist: "" },
 ];
