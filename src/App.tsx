@@ -11,26 +11,6 @@ function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
 
 const isOpen = (d: DayInfo): d is OpenDay => d.unlocked;
 
-// Which days he has opened is remembered in his own browser.
-const READ_KEY = "vp-read-days";
-
-function loadRead(): Set<number> {
-  try {
-    const raw = localStorage.getItem(READ_KEY);
-    return new Set(raw ? (JSON.parse(raw) as number[]) : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveRead(days: Set<number>) {
-  try {
-    localStorage.setItem(READ_KEY, JSON.stringify([...days]));
-  } catch {
-    // Storage can be unavailable (private browsing); the app still works.
-  }
-}
-
 function Shell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -149,7 +129,6 @@ export default function App() {
   const [data, setData] = useState<DaysResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-  const [read, setRead] = useState<Set<number>>(loadRead);
 
   const load = useCallback(async () => {
     try {
@@ -164,7 +143,8 @@ export default function App() {
 
   useEffect(() => {
     load();
-    // Re-check when he comes back to the tab, so a new day appears at midnight.
+    // Re-check when the tab comes back into view, so a new day appears at
+    // midnight and read status stays current.
     const onVisible = () => {
       if (document.visibilityState === "visible") load();
     };
@@ -175,18 +155,6 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [selected]);
-
-  // Opening a day page also marks that day as read.
-  const openDayPage = useCallback((n: number) => {
-    setSelected(n);
-    setRead((previous) => {
-      if (previous.has(n)) return previous;
-      const next = new Set(previous);
-      next.add(n);
-      saveRead(next);
-      return next;
-    });
-  }, []);
 
   if (failed && !data) {
     return (
@@ -203,6 +171,25 @@ export default function App() {
       </Shell>
     );
   }
+
+  // Opening a day marks it as read in the database.
+  const openDayPage = (n: number) => {
+    setSelected(n);
+    const target = data.days.find((d) => d.day === n);
+    if (!target || !isOpen(target) || target.read) return;
+
+    setData({
+      ...data,
+      days: data.days.map((d) => (d.day === n && isOpen(d) ? { ...d, read: true } : d)),
+    });
+    fetch("/api/read", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day: n }),
+    }).catch(() => {
+      // If saving fails, the next load simply shows it as unread again.
+    });
+  };
 
   const openDays = data.days.filter(isOpen);
   const selectedIndex = openDays.findIndex((d) => d.day === selected);
@@ -251,17 +238,16 @@ export default function App() {
             );
           }
           const isToday = d.date === data.today;
-          const isRead = read.has(d.day);
           return (
             <li key={d.day}>
               <button
-                className={`cell open${isToday ? " today" : ""}${isRead ? " read" : ""}`}
+                className={`cell open${isToday ? " today" : ""}${d.read ? " read" : ""}`}
                 onClick={() => openDayPage(d.day)}
-                aria-label={`Day ${d.day}, ${label}${isToday ? ", today" : ""}, ${isRead ? "read" : "not opened yet"}`}
+                aria-label={`Day ${d.day}, ${label}${isToday ? ", today" : ""}, ${d.read ? "read" : "not opened yet"}`}
               >
                 <span className="num">{d.day}</span>
                 <span className="when">{label}</span>
-                {isRead ? <CheckBadge /> : <span className="dot" aria-hidden="true" />}
+                {d.read ? <CheckBadge /> : <span className="dot" aria-hidden="true" />}
               </button>
             </li>
           );

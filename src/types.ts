@@ -15,6 +15,7 @@ export type OpenDay = {
   photoCaption?: string;
   voice?: string; // URL path, e.g. /media/d5-q7m1.m4a
   playlist?: string; // Spotify playlist link (last day)
+  read: boolean; // has this day been opened (saved in the database)
 };
 
 export type DayInfo = LockedDay | OpenDay;
