@@ -30,35 +30,35 @@ export type Day = {
 
 export const DAYS: Day[] = [
   // TEST DAY: delete this whole line before December 25.
-  { day: 0, date: "2026-12-17", prompt: "This is a test page. The thing I love most about testing is ____.", answer: "If you can read this, the unlock works and this is how my handwriting will look.", spotifyUrl: "", photo: "sample.svg", photoCaption: "A caption goes here", voice: "sample.wav" },
+  { day: 0, date: "2026-12-17", prompt: "This is your teaser page. Every new day you'll have a note, song, and photo/voice note.", answer: "If you can read this, I love you :)", spotifyUrl: "https://open.spotify.com/track/0cVCSfdI0gl2jJopZPKCaO?si=XgeBDPzgSym1cmumxfANUQ&utm_source=copy-link" },
 
-  { day: 1, date: "2026-12-25", prompt: "Merry xmas!! This is your first note. The first thing I ever noticed about you was...", answer: "Your confidence and intelligence", spotifyUrl: "" },
+  { day: 1, date: "2026-12-25", prompt: "Merry xmas!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "", voice: "sample.wav" },
 
-  { day: 2, date: "2026-12-26", prompt: "Two things that make us a pretty good team are ____ and ____.", answer: "Your bravery and my caution", spotifyUrl: "" },
+  { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your bravery and my caution", spotifyUrl: "", photo: "cheese.png", photoCaption: "caption here" },
 
-  { day: 3, date: "2026-12-27", prompt: "Three words I'd use to describe the way you make me feel: ____.", answer: "", spotifyUrl: "" },
+  { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "", voice: "sample.wav" },
 
-  { day: 4, date: "2026-12-28", prompt: "Four little things about you that I hope you never change are ____.", answer: "", spotifyUrl: "" },
+  { day: 4, date: "2026-12-28", prompt: "Note four. Four things about you that I hope you never change: ____.", answer: "the way you are kind to people and animals, how you go above and beyond in everything that you do, your constant patience with me, and your endless amounts of strange contextless photos", spotifyUrl: "" },
 
-  { day: 5, date: "2026-12-29", prompt: "Five-star review: My favorite thing about dating you is ____.", answer: "", spotifyUrl: "" },
+  { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee. that's a good man, savannah", spotifyUrl: "" },
 
-  { day: 6, date: "2026-12-30", prompt: "If we had six hours, no responsibilities, and nowhere to be, we'd ____.", answer: "", spotifyUrl: "" },
+  { day: 6, date: "2026-12-30", prompt: "Note six. If we had six hours with no responsibilities and nowhere to be, we'd ____.", answer: "be talking, eating and listening to music, all naked", spotifyUrl: "" },
 
-  { day: 7, date: "2026-12-31", prompt: "Seven days in a week, and my favorite kind of day is one where ____.", answer: "", spotifyUrl: "" },
+  { day: 7, date: "2026-12-31", prompt: "Happy new years eve baby. Here is your seventh note. Seven days in a week, and my favorite days are the ones where ____.", answer: "I get to see you, even in passing. make you happy and see you smile. hear about how you are and what you are thinking about", spotifyUrl: "" },
 
-  { day: 8, date: "2027-01-01", prompt: "Infinity looks like an eight lying down. One thing I hope we get to do together endlessly is ____.", answer: "", spotifyUrl: "" },
+  { day: 8, date: "2027-01-01", prompt: "Happy new year my love! Note eight. Infinity looks like an eight lying down. One thing I hope we get to do together endlessly is ____.", answer: "gaze into each others eyes and talk about anything and everything", spotifyUrl: "" },
 
-  { day: 9, date: "2027-01-02", prompt: "Cloud nine is supposed to be the happiest place. For me, it's ____.", answer: "", spotifyUrl: "" },
+  { day: 9, date: "2027-01-02", prompt: "Note nine. Cloud nine is supposed to be the happiest place. For me, cloud nine is ____.", answer: "the moment you walk through the door and everything feels easier", spotifyUrl: "" },
 
-  { day: 10, date: "2027-01-03", prompt: "A perfect ten! One thing about you that gets a 10/10 from me is ____.", answer: "", spotifyUrl: "" },
+  { day: 10, date: "2027-01-03", prompt: "Note ten. A perfect ten! One thing about you that gets a 10/10 from me is ____.", answer: "the way you run things, lead, guide, teach and support. you are a wonderful leader", spotifyUrl: "" },
 
-  { day: 11, date: "2027-01-04", prompt: "11:11, make a wish. If I could wish one thing for you, it would be ____.", answer: "", spotifyUrl: "" },
+  { day: 11, date: "2027-01-04", prompt: "Note eleven. 11:11 is the time to make a wish. If I could wish one thing for you, it would be ____.", answer: "that every good thing you work toward finds its way back to you, and that you always feel as loved as you make other people feel", spotifyUrl: "" },
 
-  { day: 12, date: "2027-01-05", prompt: "Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "", spotifyUrl: "" },
+  { day: 12, date: "2027-01-05", prompt: "Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "A yearly adventure to somewhere new, plus one lazy day where we do absolutely nothing together.", spotifyUrl: "" },
 
-  { day: 13, date: "2027-01-06", prompt: "Lucky number thirteen! One completely random reason I feel lucky to have you is ____.", answer: "", spotifyUrl: "" },
+  { day: 13, date: "2027-01-06", prompt: "Lucky number thirteen! One completely random reason I feel lucky to have you is ____.", answer: "You always know exactly when I need a snack, a hug, or a reality check.", spotifyUrl: "" },
 
-  { day: 14, date: "2027-01-07", prompt: "Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go ____.", answer: "", spotifyUrl: "" },
+  { day: 14, date: "2027-01-07", prompt: "Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go to ____.", answer: "somewhere warm by the ocean first, then a quiet mountain town, with zero alarms and no schedule.", spotifyUrl: "" },
 
-  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons, but if I had to put my love for you into one sentence: ____.", answer: "", spotifyUrl: "", playlist: "" },
+  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: "You make my whole life feel brighter and calmer at the same time, and I'd choose you again every single day.", spotifyUrl: "", playlist: "" },
 ];
