@@ -54,11 +54,11 @@ export const DAYS: Day[] = [
 
   { day: 11, date: "2027-01-04", prompt: "Note eleven. 11:11 is the time to make a wish. If I could wish one thing for you, it would be ____.", answer: "that every good thing you work toward finds its way back to you, and that you always feel as loved as you make other people feel", spotifyUrl: "" },
 
-  { day: 12, date: "2027-01-05", prompt: "Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "A yearly adventure to somewhere new, plus one lazy day where we do absolutely nothing together.", spotifyUrl: "" },
+  { day: 12, date: "2027-01-05", prompt: "Note twelve. Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "take a trip somewhere new together", spotifyUrl: "" },
 
-  { day: 13, date: "2027-01-06", prompt: "Lucky number thirteen! One completely random reason I feel lucky to have you is ____.", answer: "You always know exactly when I need a snack, a hug, or a reality check.", spotifyUrl: "" },
+  { day: 13, date: "2027-01-06", prompt: "Lucky note thirteen! One completely random reason I feel lucky to have you is ____.", answer: "you always know when I need a snack", spotifyUrl: "" },
 
-  { day: 14, date: "2027-01-07", prompt: "Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go to ____.", answer: "somewhere warm by the ocean first, then a quiet mountain town, with zero alarms and no schedule.", spotifyUrl: "" },
+  { day: 14, date: "2027-01-07", prompt: "Note fourteen. Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go to ____.", answer: "our mountain house with the giant cat sanctuary we are going to build, where nobody can bother us", spotifyUrl: "" },
 
-  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: "You make my whole life feel brighter and calmer at the same time, and I'd choose you again every single day.", spotifyUrl: "", playlist: "" },
+  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: “if you were a planet I would choose to orbit you forever", spotifyUrl: "", playlist: "" },
 ];
