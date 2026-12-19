@@ -1,8 +1,8 @@
-/* Midnight room lit by little glowing orbs.
-   Each unlocked day glows like one of the lights; locked days stay dark.
-   To change the mood, edit the colors in :root. */
+/* Dawn: a dusky sky warming toward sunrise, with fireflies still glowing.
+   Each unlocked day glows like a firefly; locked days stay dark.
+   To change the mood, edit the colors in :root and body::before. */
 :root {
-  --night: #0f1226;
+  --sky-top: #27336b;
   --glow: #ffd95a;
   --glow-soft: #ffe9a0;
   --glow-deep: #f5b932;
@@ -10,7 +10,6 @@
   --ink: #2b2d4a;
   --ink-soft: #6a6b86;
   --pen: #26304f;
-  --gold: #d9a520;
   --edge: #f1e3a6;
   --line: 2.4rem;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -30,27 +29,25 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  color: #f3ecc8;
+  color: #fff4d6;
   font-family: var(--serif);
   font-size: 1.15rem;
   line-height: 1.55;
-  background-color: var(--night);
+  background-color: var(--sky-top);
 }
 
-/* The room: a golden wash from the lights above, over deep midnight. */
+/* The sky: deep blue fading to lavender and rose, with the sun's glow on the horizon. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   background-image:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 205, 90, 0.3), transparent 70%),
-    radial-gradient(circle at 12% 88%, rgba(255, 200, 80, 0.1), transparent 45%),
-    radial-gradient(circle at 90% 70%, rgba(255, 200, 80, 0.08), transparent 40%),
-    linear-gradient(180deg, #0f1226 0%, #151a38 60%, #1c2146 100%);
+    radial-gradient(ellipse 85% 32% at 50% 104%, rgba(255, 196, 110, 0.5), transparent 72%),
+    linear-gradient(180deg, #27336b 0%, #4a4f8f 35%, #7d5f98 68%, #a2638a 100%);
 }
 
-/* Soft out-of-focus glows drifting in the background. */
+/* A few stars that haven't faded yet. */
 body::after {
   content: "";
   position: fixed;
@@ -62,22 +59,26 @@ body::after {
   border-radius: 50%;
   pointer-events: none;
   box-shadow:
-    8vw 32vh 18px 10px rgba(255, 217, 90, 0.1),
-    22vw 58vh 12px 7px rgba(255, 217, 90, 0.12),
-    35vw 22vh 16px 9px rgba(255, 233, 160, 0.09),
-    48vw 76vh 20px 11px rgba(255, 217, 90, 0.1),
-    63vw 40vh 12px 6px rgba(255, 233, 160, 0.12),
-    74vw 86vh 18px 10px rgba(255, 217, 90, 0.09),
-    86vw 28vh 14px 8px rgba(255, 217, 90, 0.12),
-    92vw 64vh 20px 11px rgba(255, 233, 160, 0.08),
-    15vw 80vh 10px 5px rgba(255, 217, 90, 0.12),
-    55vw 12vh 14px 8px rgba(255, 233, 160, 0.1);
-  animation: drift 7s ease-in-out infinite alternate;
+    6vw 5vh 0 0 rgba(255, 255, 255, 0.7),
+    14vw 14vh 0 0 rgba(255, 255, 255, 0.45),
+    21vw 4vh 0 0 rgba(255, 255, 255, 0.6),
+    29vw 19vh 0 0 rgba(255, 255, 255, 0.35),
+    37vw 8vh 0 0 rgba(255, 255, 255, 0.7),
+    46vw 3vh 0 0 rgba(255, 255, 255, 0.5),
+    54vw 16vh 0 0 rgba(255, 255, 255, 0.4),
+    62vw 7vh 0 0 rgba(255, 255, 255, 0.65),
+    71vw 21vh 0 0 rgba(255, 255, 255, 0.3),
+    78vw 5vh 0 0 rgba(255, 255, 255, 0.6),
+    86vw 13vh 0 0 rgba(255, 255, 255, 0.45),
+    93vw 6vh 0 0 rgba(255, 255, 255, 0.7),
+    10vw 26vh 0 0 rgba(255, 255, 255, 0.25),
+    90vw 28vh 0 0 rgba(255, 255, 255, 0.25);
+  animation: fade-stars 8s ease-in-out infinite alternate;
 }
 
-@keyframes drift {
+@keyframes fade-stars {
   from {
-    opacity: 0.5;
+    opacity: 0.55;
   }
   to {
     opacity: 1;
@@ -97,81 +98,80 @@ button {
   outline-color: var(--heading);
 }
 
-/* ---------- string of little glowing balls ---------- */
+/* ---------- fireflies ---------- */
 
-.lights {
-  --swag-h: 30px;
-  --bulb-w: 9px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(var(--swag-h) + 40px);
-  display: flex;
+.fireflies {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
   pointer-events: none;
-  z-index: 0;
 }
 
-.lights::after {
-  content: "";
+.fly {
   position: absolute;
-  inset: 0 0 -30px 0;
-  background: linear-gradient(to bottom, rgba(255, 200, 70, 0.12), transparent);
+  animation: wander var(--wander) ease-in-out infinite alternate;
+  animation-delay: var(--wander-delay);
 }
 
-.swag {
-  position: relative;
-  flex: 1;
-  height: 100%;
-}
-
-/* the string itself, barely there */
-.swag::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--swag-h);
-  border-bottom: 1px solid rgba(255, 233, 168, 0.2);
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
-}
-
-.bulb {
-  position: absolute;
-  top: calc(var(--swag-h) * var(--sag) - var(--bulb-w) / 2);
-  width: var(--bulb-w);
-  height: var(--bulb-w);
-  transform: translateX(-50%);
+.fly i {
+  display: block;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
-  background: radial-gradient(circle, #fffef2 0%, #fff0a8 45%, var(--glow) 100%);
+  background: radial-gradient(circle, #fffde0 0%, #f6f48a 55%, #e6ee5a 100%);
   box-shadow:
-    0 0 6px 2px rgba(255, 235, 150, 0.95),
-    0 0 18px 7px rgba(255, 205, 70, 0.55),
-    0 0 40px 14px rgba(255, 190, 50, 0.22);
-  animation: twinkle 3.2s ease-in-out infinite;
+    0 0 6px 2px rgba(246, 244, 138, 0.95),
+    0 0 18px 8px rgba(235, 240, 90, 0.5),
+    0 0 36px 14px rgba(235, 240, 90, 0.2);
+  opacity: 0.06;
+  animation: blink var(--blink) ease-in-out infinite;
+  animation-delay: var(--blink-delay);
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
+/* Slow, meandering drift. */
+@keyframes wander {
+  0% {
+    transform: translate(0, 0);
   }
-  50% {
-    opacity: 0.55;
+  33% {
+    transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) * -0.5));
+  }
+  66% {
+    transform: translate(calc(var(--dx) * -0.4), calc(var(--dy) * 0.8));
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* Dark most of the time, then a soft glow that swells and fades. */
+@keyframes blink {
+  0%,
+  58% {
+    opacity: 0.06;
+    transform: scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.12;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0.06;
+    transform: scale(0.7);
   }
 }
 
 @media (max-width: 639px) {
-  .swag:nth-child(n + 5) {
+  .fly:nth-child(n + 11) {
     display: none;
-  }
-}
-
-@media (min-width: 640px) {
-  .lights {
-    --swag-h: 44px;
-    --bulb-w: 12px;
   }
 }
 
@@ -182,7 +182,7 @@ button {
   z-index: 1;
   max-width: 920px;
   margin: 0 auto;
-  padding: 5.5rem 1.1rem 3rem;
+  padding: 2.5rem 1.1rem 3rem;
 }
 
 .masthead {
@@ -196,27 +196,30 @@ button {
   font-weight: 500;
   font-style: italic;
   line-height: 1.05;
-  color: #fff1b8;
-  text-shadow: 0 0 24px rgba(255, 205, 70, 0.6), 0 0 5px rgba(255, 241, 184, 0.7);
+  color: #fff4c2;
+  text-shadow: 0 0 24px rgba(255, 215, 110, 0.6), 0 2px 6px rgba(30, 20, 70, 0.5);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--glow);
   font-size: 1.25rem;
+  text-shadow: 0 1px 4px rgba(30, 20, 70, 0.6);
 }
 
 .intro {
   margin: 0.9rem auto 0;
   max-width: 30rem;
-  color: #c9cbe6;
+  color: #ece5fa;
+  text-shadow: 0 1px 4px rgba(30, 20, 70, 0.55);
 }
 
 .message {
   margin: 0 0 1.5rem;
   text-align: center;
   font-style: italic;
-  color: #c9cbe6;
+  color: #f3e9ff;
+  text-shadow: 0 1px 4px rgba(30, 20, 70, 0.6);
 }
 
 /* ---------- calendar: each day is a glowing ball ---------- */
@@ -266,11 +269,11 @@ button {
 /* dark: still locked */
 .cell.locked {
   cursor: default;
-  color: rgba(214, 218, 245, 0.5);
-  background: radial-gradient(circle at 50% 35%, #2b3060, #181c3b);
+  color: rgba(240, 235, 255, 0.6);
+  background: radial-gradient(circle at 50% 35%, #6a63a8, #3f3d80);
   box-shadow:
-    inset 0 2px 8px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(214, 218, 245, 0.12);
+    inset 0 2px 8px rgba(20, 15, 60, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 /* glowing: unlocked */
@@ -362,7 +365,7 @@ li:nth-child(3n) .cell.open {
   width: 1rem;
   height: 1rem;
   color: var(--glow-soft);
-  --check-mark: #151a38;
+  --check-mark: #3a3a78;
 }
 
 .cell .check {
@@ -380,8 +383,9 @@ li:nth-child(3n) .cell.open {
   justify-content: center;
   gap: 1.4rem;
   margin: 1.4rem 0 0;
-  color: #c9cbe6;
+  color: #f3e9ff;
   font-size: 0.95rem;
+  text-shadow: 0 1px 4px rgba(30, 20, 70, 0.6);
 }
 
 .legend span {
@@ -411,17 +415,18 @@ li:nth-child(3n) .cell.open {
 }
 
 .btn-quiet {
-  background: transparent;
-  color: var(--glow-soft);
-  border-color: rgba(255, 233, 160, 0.5);
+  background: rgba(39, 51, 107, 0.25);
+  color: #fff4c2;
+  border-color: rgba(255, 244, 194, 0.6);
 }
 
 .btn-quiet:hover:not(:disabled) {
-  background: rgba(255, 217, 90, 0.14);
-  box-shadow: 0 0 16px rgba(255, 205, 70, 0.3);
+  background: rgba(255, 244, 194, 0.18);
+  box-shadow: 0 0 16px rgba(255, 215, 110, 0.35);
 }
 
 .sheet .btn-quiet {
+  background: transparent;
   color: var(--heading);
   border-color: var(--heading);
 }
@@ -446,8 +451,8 @@ li:nth-child(3n) .cell.open {
   border-radius: 8px;
   box-shadow:
     0 0 0 1px rgba(255, 217, 90, 0.25),
-    0 0 50px 8px rgba(255, 217, 90, 0.28),
-    0 26px 50px -24px rgba(0, 0, 0, 0.7);
+    0 0 50px 8px rgba(255, 217, 90, 0.3),
+    0 26px 50px -24px rgba(30, 20, 70, 0.6);
   animation: lift 0.5s ease both;
 }
 
@@ -624,7 +629,7 @@ li:nth-child(3n) .cell.open {
 
 @media (min-width: 640px) {
   .page {
-    padding: 7rem 1.5rem 4rem;
+    padding: 3.5rem 1.5rem 4rem;
   }
 
   .grid {
@@ -639,10 +644,15 @@ li:nth-child(3n) .cell.open {
 
 @media (prefers-reduced-motion: reduce) {
   body::after,
-  .bulb,
+  .fly,
   .cell.open,
   .cell.open.today,
   .sheet {
     animation: none;
+  }
+
+  .fly i {
+    animation: none;
+    opacity: 0.6;
   }
 }

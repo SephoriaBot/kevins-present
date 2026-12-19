@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { CONFIG } from "./lib/config";
-import Lights from "./components/Lights";
+import Fireflies from "./components/Fireflies";
 import SpotifyPlayer from "./components/SpotifyPlayer";
 import type { DayInfo, DaysResponse, OpenDay } from "./types";
 
@@ -14,7 +14,7 @@ const isOpen = (d: DayInfo): d is OpenDay => d.unlocked;
 function Shell({ children }: { children: ReactNode }) {
   return (
     <>
-      <Lights />
+      <Fireflies />
       <main className="page">{children}</main>
     </>
   );
