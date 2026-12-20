@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { DAYS } from "./_days.js";
 import { ensureSchema, getDb } from "./_db.js";
 import { todayString } from "./_today.js";
+import { isAdmin } from "./_admin.js";
 
 // Returns every day, but only includes the prompt, answer, song and media for
 // days that have already unlocked. Future days are never sent to the browser.
@@ -12,6 +13,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const today = todayString();
+  const admin = isAdmin(req);
 
   // Which days have been opened. If the database is unreachable, the notes
   // themselves still load.
@@ -27,7 +29,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const days = DAYS.map((d) => {
-    if (d.date > today) {
+    if (!admin && d.date > today) {
       return { day: d.day, date: d.date, unlocked: false as const };
     }
     return {
@@ -46,5 +48,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   });
 
   res.setHeader("Cache-Control", "no-store");
-  return res.status(200).json({ today, days });
+  return res.status(200).json({ today, days, admin });
 }

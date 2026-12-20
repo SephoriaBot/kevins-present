@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { DAYS } from "./_days.js";
 import { ensureSchema, getDb } from "./_db.js";
 import { todayString } from "./_today.js";
+import { isAdmin } from "./_admin.js";
 
 // Marks a day as read the first time it is opened.
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -9,6 +10,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
+
+  // Admin previews never count as him reading a day.
+  if (isAdmin(req)) return res.status(200).json({ ok: true });
 
   const { day } = (req.body ?? {}) as { day?: unknown };
   if (typeof day !== "number" || !Number.isInteger(day)) {

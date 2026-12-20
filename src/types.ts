@@ -23,4 +23,5 @@ export type DayInfo = LockedDay | OpenDay;
 export type DaysResponse = {
   today: string; // YYYY-MM-DD
   days: DayInfo[];
+  admin?: boolean; // true when the secret admin key was sent
 };

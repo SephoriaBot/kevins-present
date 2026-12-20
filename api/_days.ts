@@ -75,5 +75,5 @@ export const DAYS: Day[] = [
   { day: 14, date: "2027-01-07", prompt: "Note fourteen. Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go to ____.", answer: "our mountain house with the giant cat sanctuary we are going to build, where nobody can bother us", spotifyUrl: "https://open.spotify.com/track/1YYhDizHx7PnDhAhko6cDS" },
 
   // Day 15: Can't Help Falling in Love, Elvis Presley
-  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: "if you were a planet I would choose to orbit you forever", spotifyUrl: "https://open.spotify.com/track/44AyOl4qVkzS48vBsbNXaC", playlist: "" },
+  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: "if you were a planet I would choose to orbit you forever", spotifyUrl: "https://open.spotify.com/track/44AyOl4qVkzS48vBsbNXaC", playlist: "https://open.spotify.com/playlist/33y5Eal3XWISBB4jl5ktVr" },
 ];

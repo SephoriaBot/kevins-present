@@ -125,6 +125,32 @@ function DayPage({
   );
 }
 
+const ADMIN_STORAGE_KEY = "present-admin-key";
+
+function getAdminKey(): string {
+  try {
+    return localStorage.getItem(ADMIN_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+// Visit the site once with ?admin=YOUR_KEY and it is remembered on this device.
+// The key is removed from the address bar right away.
+function captureAdminKeyFromUrl(): void {
+  try {
+    const url = new URL(window.location.href);
+    const key = url.searchParams.get("admin");
+    if (key) {
+      localStorage.setItem(ADMIN_STORAGE_KEY, key);
+      url.searchParams.delete("admin");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+  } catch {
+    // Storage blocked: admin mode just will not turn on.
+  }
+}
+
 export default function App() {
   const [data, setData] = useState<DaysResponse | null>(null);
   const [failed, setFailed] = useState(false);
@@ -132,7 +158,12 @@ export default function App() {
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/days", { cache: "no-store" });
+      captureAdminKeyFromUrl();
+      const key = getAdminKey();
+      const res = await fetch("/api/days", {
+        cache: "no-store",
+        headers: key ? { "x-admin-key": key } : {},
+      });
       if (!res.ok) throw new Error(String(res.status));
       setData((await res.json()) as DaysResponse);
       setFailed(false);
@@ -176,6 +207,7 @@ export default function App() {
   const openDayPage = (n: number) => {
     setSelected(n);
     const target = data.days.find((d) => d.day === n);
+    if (data.admin) return; // admin previews never mark days as read
     if (!target || !isOpen(target) || target.read) return;
 
     setData({
@@ -207,11 +239,30 @@ export default function App() {
     );
   }
 
+  const leaveAdmin = () => {
+    try {
+      localStorage.removeItem(ADMIN_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    setSelected(null);
+    load();
+  };
+
   const firstDate = data.days[0]?.date;
   const notStarted = openDays.length === 0 && firstDate;
 
   return (
     <Shell>
+      {data.admin && (
+        <p className="message">
+          Preview mode: every day is open and nothing you open counts as read.{" "}
+          <button className="btn btn-quiet" onClick={leaveAdmin}>
+            Leave preview
+          </button>
+        </p>
+      )}
+
       <header className="masthead">
         <h1>{CONFIG.title}</h1>
         <p className="subtitle">{CONFIG.subtitle}</p>
