@@ -1,10 +1,10 @@
 import { timingSafeEqual } from "node:crypto";
 import type { VercelRequest } from "@vercel/node";
 
-// True only when the request carries the secret ADMIN_KEY (set in Vercel).
-// If ADMIN_KEY is missing or too short, admin mode is simply switched off.
+// True only when the request carries the secret PRESENT_ADMIN_KEY (set in Vercel).
+// If PRESENT_ADMIN_KEY is missing or too short, admin mode is simply switched off.
 export function isAdmin(req: VercelRequest): boolean {
-  const secret = process.env.ADMIN_KEY;
+  const secret = process.env.PRESENT_ADMIN_KEY;
   if (!secret || secret.length < 8) return false;
 
   const sent = req.headers["x-admin-key"];
