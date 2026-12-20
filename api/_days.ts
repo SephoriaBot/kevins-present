@@ -33,11 +33,8 @@ export type Day = {
 };
 
 export const DAYS: Day[] = [
-  // TEST DAY: delete this whole line before December 25.
-  { day: 0, date: "2026-12-17", prompt: "This is your teaser page. Every new day you'll have a note, song, and photo/voice note.", answer: "If you can read this, I love you :)", spotifyUrl: "https://open.spotify.com/track/0cVCSfdI0gl2jJopZPKCaO?si=XgeBDPzgSym1cmumxfANUQ&utm_source=copy-link" },
-
   // Day 1: Can't Take My Eyes Off You
-  { day: 1, date: "2026-12-25", prompt: "Merry xmas!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "https://open.spotify.com/track/6ft9PAgNOjmZ2kFVP7LGqb", voice: "sample.wav" },
+  { day: 1, date: "2026-12-25", prompt: "Merry xmas baby!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "https://open.spotify.com/track/6ft9PAgNOjmZ2kFVP7LGqb", voice: "sample.wav", photo: "modeling1.jpeg", photo2: "modeling2.png" },
 
   // Day 2: Better Together, Jack Johnson
   { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your bravery and my caution", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "cheese.png", photoCaption: "caption here" },
@@ -79,5 +76,5 @@ export const DAYS: Day[] = [
   { day: 14, date: "2027-01-07", prompt: "Note fourteen. Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go to ____.", answer: "our mountain house with the giant cat sanctuary we are going to build, where nobody can bother us", spotifyUrl: "https://open.spotify.com/track/1YYhDizHx7PnDhAhko6cDS" },
 
   // Day 15: Can't Help Falling in Love, Elvis Presley
-  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: "if you were a planet I would choose to orbit you forever", spotifyUrl: "https://open.spotify.com/track/44AyOl4qVkzS48vBsbNXaC", playlist: "https://open.spotify.com/playlist/33y5Eal3XWISBB4jl5ktVr" },
+  { day: 15, date: "2027-01-08", prompt: "Fifteen notes, countless reasons. If I had to put my love for you into one sentence, it would be: ____.", answer: "I love you more than I love eating snacks", spotifyUrl: "https://open.spotify.com/track/44AyOl4qVkzS48vBsbNXaC", playlist: "https://open.spotify.com/playlist/33y5Eal3XWISBB4jl5ktVr" },
 ];
