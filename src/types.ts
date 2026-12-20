@@ -13,6 +13,8 @@ export type OpenDay = {
   spotifyUrl: string;
   photo?: string; // URL path, e.g. /media/d3-k8x2.jpg
   photoCaption?: string;
+  photo2?: string; // second photo, URL path
+  photoCaption2?: string;
   voice?: string; // URL path, e.g. /media/d5-q7m1.m4a
   playlist?: string; // Spotify playlist link (last day)
   read: boolean; // has this day been opened (saved in the database)

@@ -96,6 +96,13 @@ function DayPage({
           </figure>
         )}
 
+        {day.photo2 && (
+          <figure className="polaroid">
+            <img src={day.photo2} alt={day.photoCaption2 || "A photo of us"} loading="lazy" />
+            {day.photoCaption2 && <figcaption>{day.photoCaption2}</figcaption>}
+          </figure>
+        )}
+
         {day.voice && (
           <div className="voice">
             <p>Press play to hear me</p>

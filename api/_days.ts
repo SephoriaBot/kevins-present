@@ -7,6 +7,8 @@
 // Optional extras for any day:
 //   - photo:        file name of a picture you put in public/media (e.g. "d3-k8x2.jpg")
 //   - photoCaption: short handwritten caption under the photo
+//   - photo2:       file name of a second picture (shows under the first)
+//   - photoCaption2: caption for the second picture
 //   - voice:        file name of a voice memo in public/media (e.g. "d5-q7m1.m4a")
 //   - playlist:     Spotify playlist link, meant for the last day (day 15)
 //
@@ -24,6 +26,8 @@ export type Day = {
   spotifyUrl: string; // YOUR song goes here
   photo?: string;       // optional: file in public/media
   photoCaption?: string; // optional: caption under the photo
+  photo2?: string;       // optional: second photo in public/media
+  photoCaption2?: string; // optional: caption for the second photo
   voice?: string;       // optional: voice memo file in public/media
   playlist?: string;    // optional: Spotify playlist link (use on day 15)
 };

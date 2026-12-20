@@ -41,6 +41,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       spotifyUrl: d.spotifyUrl,
       photo: d.photo ? `/media/${d.photo}` : undefined,
       photoCaption: d.photoCaption || undefined,
+      photo2: d.photo2 ? `/media/${d.photo2}` : undefined,
+      photoCaption2: d.photoCaption2 || undefined,
       voice: d.voice ? `/media/${d.voice}` : undefined,
       playlist: d.playlist || undefined,
       read: opened.has(d.day),
