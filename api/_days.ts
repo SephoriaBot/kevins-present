@@ -49,7 +49,7 @@ export const DAYS: Day[] = [
   { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee.", spotifyUrl: "https://open.spotify.com/track/1jyddn36UN4tVsJGtaJfem", photo: "prettysky.jpeg" },
 
   // Day 6: Lovely Day, Bill Withers
-  { day: 6, date: "2026-12-30", prompt: "Note six. If we had six hours with no responsibilities and nowhere to be, we'd ____.", answer: "be talking, eating and listening to music, all naked", spotifyUrl: "https://open.spotify.com/track/0bRXwKfigvpKZUurwqAlEh" },
+  { day: 6, date: "2026-12-30", prompt: "Note six. If we had six hours with no responsibilities and nowhere to be, we'd ____.", answer: "be talking, eating and listening to music, all naked", spotifyUrl: "https://open.spotify.com/track/0bRXwKfigvpKZUurwqAlEh", photo: "modeling3.jpg" },
 
   // Day 7: Sunday Best, Surfaces
   { day: 7, date: "2026-12-31", prompt: "Happy new years eve baby. Here is your seventh note. Seven days in a week, and my favorite days are the ones where ____.", answer: "I get to see you, even in passing. make you happy and see you smile. hear about how you are and what you are thinking about", spotifyUrl: "https://open.spotify.com/track/1qYKWcEOrh2tM8PlgIm8K1" },
