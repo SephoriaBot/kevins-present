@@ -34,7 +34,7 @@ export type Day = {
 
 export const DAYS: Day[] = [
   // Day 1: Can't Take My Eyes Off You
-  { day: 1, date: "2026-12-25", prompt: "Merry xmas baby!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "https://open.spotify.com/track/6ft9PAgNOjmZ2kFVP7LGqb", voice: "sample.wav", photo: "modeling1.jpeg", photo2: "modeling2.png" },
+  { day: 1, date: "2026-12-25", prompt: "Merry xmas baby!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "https://open.spotify.com/track/6ft9PAgNOjmZ2kFVP7LGqb", voice: "Dec25.m4a", photo: "modeling1.jpeg", photo2: "modeling2.png" },
 
   // Day 2: Better Together, Jack Johnson
   { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your bravery and my caution", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "rueselfie.jpeg" },
@@ -43,7 +43,7 @@ export const DAYS: Day[] = [
   { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "https://open.spotify.com/track/2x1jP9BexWtOKudvuUHbaD", photo: "sephy.jpeg" },
 
   // Day 4: I Only Wanna Be with You, Hootie & the Blowfish
-  { day: 4, date: "2026-12-28", prompt: "Note four. Four things about you that I hope you never change: ____.", answer: "the way you are kind to people and animals, how you go above and beyond in everything that you do, your constant patience with me, and your endless amounts of strange contextless photos", spotifyUrl: "https://open.spotify.com/track/1OFKUn2VLafrHj7ybnap0Q", voice: "sample.wav" },
+  { day: 4, date: "2026-12-28", prompt: "Note four. Four things about you that I hope you never change: ____.", answer: "the way you are kind to people and animals, how you go above and beyond in everything that you do, your constant patience with me, and your endless amounts of strange contextless photos", spotifyUrl: "https://open.spotify.com/track/1OFKUn2VLafrHj7ybnap0Q", voice: "Dec28.m4a" },
 
   // Day 5: You are the best thing.
   { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee.", spotifyUrl: "https://open.spotify.com/track/1jyddn36UN4tVsJGtaJfem", photo: "prettysky.jpeg" },
@@ -55,7 +55,7 @@ export const DAYS: Day[] = [
   { day: 7, date: "2026-12-31", prompt: "Happy new years eve baby. Here is your seventh note. Seven days in a week, and my favorite days are the ones where ____.", answer: "I get to see you, even in passing. make you happy and see you smile. hear about how you are and what you are thinking about", spotifyUrl: "https://open.spotify.com/track/1qYKWcEOrh2tM8PlgIm8K1" },
 
   // Day 8: La Vie en Rose, Édith Piaf
-  { day: 8, date: "2027-01-01", prompt: "Happy new year my love! Note eight. Infinity looks like an eight lying down. One thing I hope we get to do together endlessly is ____.", answer: "gaze into each others eyes and talk about anything and everything", spotifyUrl: "https://open.spotify.com/track/3lAun9V0YdTlCSIEXPvfsY", voice: "sample.wav" },
+  { day: 8, date: "2027-01-01", prompt: "Happy new year my love! Note eight. Infinity looks like an eight lying down. One thing I hope we get to do together endlessly is ____.", answer: "gaze into each others eyes and talk about anything and everything", spotifyUrl: "https://open.spotify.com/track/3lAun9V0YdTlCSIEXPvfsY", voice: "Jan1.m4a" },
 
   // Day 9: Cloud Nine, The Temptations
   { day: 9, date: "2027-01-02", prompt: "Note nine. Cloud nine is supposed to be the happiest place. For me, cloud nine is ____.", answer: "the moment you walk through the door and everything feels easier", spotifyUrl: "https://open.spotify.com/track/1A8gqfrso63AC4XVW6DTTw", photo: "cloud9.jpg" },
@@ -70,7 +70,7 @@ export const DAYS: Day[] = [
   { day: 12, date: "2027-01-05", prompt: "Note twelve. Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "take a trip somewhere new together", spotifyUrl: "https://open.spotify.com/track/69uxyAqqPIsUyTO8txoP2M", photo: "catboxing.jpeg" },
 
   // Day 13: You're My Best Friend, Queen
-  { day: 13, date: "2027-01-06", prompt: "Lucky note thirteen! One completely random reason I feel lucky to have you is ____.", answer: "you always know when I need a snack", spotifyUrl: "https://open.spotify.com/track/46gybz6M2g4oiVvt1aWOV4", voice: "sample.wav" },
+  { day: 13, date: "2027-01-06", prompt: "Lucky note thirteen! One completely random reason I feel lucky to have you is ____.", answer: "you always know when I need a snack", spotifyUrl: "https://open.spotify.com/track/46gybz6M2g4oiVvt1aWOV4", voice: "Jan6.m4a" },
 
   // Day 14: Take Me Home, Country Roads, John Denver
   { day: 14, date: "2027-01-07", prompt: "Note fourteen. Fourteen days make two weeks. If I could plan our dream two-week getaway, we'd go to ____.", answer: "our mountain house with the giant cat sanctuary we are going to build, where nobody can bother us", spotifyUrl: "https://open.spotify.com/track/1YYhDizHx7PnDhAhko6cDS", photo: "mountainhouse.jpg" },
