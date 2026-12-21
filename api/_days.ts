@@ -40,13 +40,13 @@ export const DAYS: Day[] = [
   { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your: bravery, practical skills, muscle, intelligence, leadership; and my: caution, technical skills, brains, book smarts, trust in you to follow your direction", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "rueselfie.jpeg" },
 
   // Day 3: Home, Edward Sharpe & The Magnetic Zeros
-  { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "https://open.spotify.com/track/2x1jP9BexWtOKudvuUHbaD", photo: "sephy.jpeg" },
+  { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "https://open.spotify.com/track/2x1jP9BexWtOKudvuUHbaD", photo: "sephy.jpeg", photoCaption: "You are my home" },
 
   // Day 4: I Only Wanna Be with You, Hootie & the Blowfish
   { day: 4, date: "2026-12-28", prompt: "Note four. Four things about you that I hope you never change: ____.", answer: "the way you are kind to people and animals, how you go above and beyond in everything that you do, your constant patience with me, and your endless amounts of strange contextless photos", spotifyUrl: "https://open.spotify.com/track/1OFKUn2VLafrHj7ybnap0Q", voice: "Dec28.m4a" },
 
   // Day 5: You are the best thing.
-  { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee.", spotifyUrl: "https://open.spotify.com/track/1jyddn36UN4tVsJGtaJfem", photo: "prettysky.jpeg" },
+  { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee.", spotifyUrl: "https://open.spotify.com/track/1jyddn36UN4tVsJGtaJfem", photo: "prettysky.jpeg", photoCaption: "U r THE BEST THING that ever happened 2 me" },
 
   // Day 6: Lovely Day, Bill Withers
   { day: 6, date: "2026-12-30", prompt: "Note six. If we had six hours with no responsibilities and nowhere to be, we'd ____.", answer: "be talking, eating and listening to music, all naked", spotifyUrl: "https://open.spotify.com/track/0bRXwKfigvpKZUurwqAlEh", photo: "modeling3.jpg" },
