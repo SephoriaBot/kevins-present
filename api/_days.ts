@@ -37,7 +37,7 @@ export const DAYS: Day[] = [
   { day: 1, date: "2026-12-25", prompt: "Merry xmas baby!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "https://open.spotify.com/track/6ft9PAgNOjmZ2kFVP7LGqb", voice: "Dec25.m4a", photo: "modeling1.jpeg", photo2: "modeling2.png", photoCaption2: "Told you I used to weigh alot more" },
 
   // Day 2: Better Together, Jack Johnson
-  { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your bravery and my caution", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "rueselfie.jpeg" },
+  { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your: bravery, practical skills, muscle, intelligence, leadership; and my: caution, technical skills, brains, book smarts, trust in you to follow your direction", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "rueselfie.jpeg" },
 
   // Day 3: Home, Edward Sharpe & The Magnetic Zeros
   { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "https://open.spotify.com/track/2x1jP9BexWtOKudvuUHbaD", photo: "sephy.jpeg" },
