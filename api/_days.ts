@@ -37,16 +37,16 @@ export const DAYS: Day[] = [
   { day: 1, date: "2026-12-25", prompt: "Merry xmas baby!! This is your first note. The first thing I ever noticed about you was ____.", answer: "your confidence, intelligence and leadership skills", spotifyUrl: "https://open.spotify.com/track/6ft9PAgNOjmZ2kFVP7LGqb", voice: "sample.wav", photo: "modeling1.jpeg", photo2: "modeling2.png" },
 
   // Day 2: Better Together, Jack Johnson
-  { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your bravery and my caution", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "daytwo.jpeg" },
+  { day: 2, date: "2026-12-26", prompt: "Note two. Two things that make us a pretty good team are ____ and ____.", answer: "your bravery and my caution", spotifyUrl: "https://open.spotify.com/track/4VywXu6umkIQ2OS0m1I79y", photo: "rueselfie.jpeg" },
 
   // Day 3: Home, Edward Sharpe & The Magnetic Zeros
-  { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "https://open.spotify.com/track/2x1jP9BexWtOKudvuUHbaD" },
+  { day: 3, date: "2026-12-27", prompt: "Note three. Three words I'd use to describe the way you make me feel: ____, ____, and ____.", answer: "safe, understood, and loved", spotifyUrl: "https://open.spotify.com/track/2x1jP9BexWtOKudvuUHbaD", photo: "sephy.jpeg" },
 
   // Day 4: I Only Wanna Be with You, Hootie & the Blowfish
   { day: 4, date: "2026-12-28", prompt: "Note four. Four things about you that I hope you never change: ____.", answer: "the way you are kind to people and animals, how you go above and beyond in everything that you do, your constant patience with me, and your endless amounts of strange contextless photos", spotifyUrl: "https://open.spotify.com/track/1OFKUn2VLafrHj7ybnap0Q", voice: "sample.wav" },
 
   // Day 5: You are the best thing.
-  { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee.", spotifyUrl: "https://open.spotify.com/track/1jyddn36UN4tVsJGtaJfem", photo: "5star.jpg" },
+  { day: 5, date: "2026-12-29", prompt: "Note five. Five-star review on dating you ____.", answer: "5/5 stars. would recommend if I had the capacity to share so will be gatekeeping instead. unbelievably patient, sweet, loving and playful. would not change a thing. showers me with snacks and coffee.", spotifyUrl: "https://open.spotify.com/track/1jyddn36UN4tVsJGtaJfem", photo: "prettysky.jpeg" },
 
   // Day 6: Lovely Day, Bill Withers
   { day: 6, date: "2026-12-30", prompt: "Note six. If we had six hours with no responsibilities and nowhere to be, we'd ____.", answer: "be talking, eating and listening to music, all naked", spotifyUrl: "https://open.spotify.com/track/0bRXwKfigvpKZUurwqAlEh" },
@@ -67,7 +67,7 @@ export const DAYS: Day[] = [
   { day: 11, date: "2027-01-04", prompt: "Note eleven. 11:11 is the time to make a wish. If I could wish one thing for you, it would be ____.", answer: "that every good thing you work toward finds its way back to you, and that you always feel as loved as you make other people feel", spotifyUrl: "https://open.spotify.com/track/65B1tEOv5W294uCKbmEcFV" },
 
   // Day 12: Adventure of a Lifetime, Coldplay
-  { day: 12, date: "2027-01-05", prompt: "Note twelve. Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "take a trip somewhere new together", spotifyUrl: "https://open.spotify.com/track/69uxyAqqPIsUyTO8txoP2M" },
+  { day: 12, date: "2027-01-05", prompt: "Note twelve. Twelve months in a year. A little tradition I'd love for us to have every year is ____.", answer: "take a trip somewhere new together", spotifyUrl: "https://open.spotify.com/track/69uxyAqqPIsUyTO8txoP2M", photo: "catboxing.jpeg" },
 
   // Day 13: You're My Best Friend, Queen
   { day: 13, date: "2027-01-06", prompt: "Lucky note thirteen! One completely random reason I feel lucky to have you is ____.", answer: "you always know when I need a snack", spotifyUrl: "https://open.spotify.com/track/46gybz6M2g4oiVvt1aWOV4", voice: "sample.wav" },
