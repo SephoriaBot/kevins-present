@@ -89,6 +89,14 @@ function DayPage({
           </p>
         )}
 
+        {day.poem && (
+          <section className="poem">
+            <h3>{day.poem.title}</h3>
+            <p className="poem-poet">{day.poem.poet}</p>
+            <p className="poem-text">{day.poem.text}</p>
+          </section>
+        )}
+
         {day.photo && (
           <figure className="polaroid">
             <img src={day.photo} alt={day.photoCaption || "A photo of us"} loading="lazy" />
