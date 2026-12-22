@@ -45,6 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       photoCaption2: d.photoCaption2 || undefined,
       voice: d.voice ? `/media/${d.voice}` : undefined,
       playlist: d.playlist || undefined,
+      poem: d.poem,
       read: opened.has(d.day),
     };
   });
